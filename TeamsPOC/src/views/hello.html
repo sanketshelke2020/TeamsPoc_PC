@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello Tab</title>
+    <script src="https://res.cdn.office.net/teams-js/2.14.0/js/MicrosoftTeams.min.js"></script>
+    <script src="./hello.js"></script>
+  </head>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+  await microsoftTeams.app.initialize();
+
+  document.getElementById("btnLogin").onclick = async () => {
+    try {
+      const token = await microsoftTeams.authentication.getAuthToken();
+      document.getElementById("user").innerText = "Got token: " + token.substring(0, 20) + "...";
+      
+      // Call backend with token
+      const resp = await fetch("/api/getProfile", {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const profile = await resp.json();
+      document.getElementById("user").innerText = `Hello ${profile.name}`;
+    } catch (err) {
+      console.error("Login failed", err);
+    }
+  };
+});
+
+  </script>
+  <body>
+    <h1>Teams Tab</h1>
+    <button id="btnLogin">Login</button>
+    <div id="user"></div>
+  </body>
+</html>

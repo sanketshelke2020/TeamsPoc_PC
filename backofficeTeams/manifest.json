@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "7129c505-9af0-411f-8af1-f4a24d1a0218",
+  "developer": {
+    "name": "My App, Inc.",
+    "websiteUrl": "https://4b119424ed05.ngrok-free.app/",
+    "privacyUrl": "https://4b119424ed05.ngrok-free.app/",
+    "termsOfUseUrl": "https://4b119424ed05.ngrok-free.app/"
+  },
+  "name": {
+    "short": "Backoffice sso ngrok",
+    "full": "Employease Backoffice"
+  },
+  "description": {
+    "short": "Backoffice Teams App",
+    "full": "Access the Employease Backoffice Angular app inside Microsoft Teams."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#FFFFFF",
+  "staticTabs": [
+    {
+      "entityId": "test",
+      "name": "test",
+      "contentUrl": "https://4b119424ed05.ngrok-free.app/",
+      "websiteUrl": "https://4b119424ed05.ngrok-free.app/",
+      "scopes": [ "personal" ]
+    }
+  ],
+  "permissions": [
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "4b119424ed05.ngrok-free.app"
+  ],
+  "webApplicationInfo": {
+        "id": "bac3243a-7aab-42f3-b064-ea48117d0fcf",
+        "resource": "api://bac3243a-7aab-42f3-b064-ea48117d0fcf"
+    }
+}
